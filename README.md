@@ -1,0 +1,37 @@
+
+# spilhaus: Matlab-based Spilhaus map projection utilities
+
+
+This toolbox provides projection and plotting utilities to allow one to plot geographic data to a Spilhaus map projection.  The Spilhaus projection is a somewhat obscure ocean-centric projection developed in 1942 and popularized via social media around 2018.  This projection presents the world's oceans as a single connected body of water.
+
+The inspiration for this function came from the ArcGIS implementation of this projection, as documented in the "The Spilhaus World Ocean Map in a Square" [storymap](https://storymaps.arcgis.com/stories/756bcae18d304a1eac140f19f4d5cb3d).  My implementation is not perfectly identical to that one, but it is pretty close.
+
+## Package contents and syntax
+
+The following functions are included in this package.  See function headers and examples for further details of use.
+
+`[x,y] = spilhaus(lat, lon)` projects points at latitude `lat` and longitude `lon` to Spilhaus coordinates `x` and `y`
+
+`spilhausgrid` adds meridian (longitude) and parallel (latitude) grid lines to a Spilhaus-projected map
+
+`spilhauszoom` sets axis limits and data aspect ratio of an axis to show the primary enclosed-ocean polygon region of a Spilhaus map
+
+`p = spilhausoceanpolygon(mode)` returns a polyshape object `p` holding the enclosed-ocean polygon plus a small buffer distance, or the inverse polygon where this region is a hole in a bounding box encompassing potential coordinates returned from `spilhaus`.
+
+## Examples
+
+See the example folder for example Matlab live scripts, including:
+
+***Example 1: Plot coastlines with Tissot's indicatrices***
+
+
+This example recreates the image used for this function's MatlabCentral File Exchange entry. It shows world coastlines with Tissot's indicatrices, i.e., equal-area circles that displays the local distortion of this projection.
+
+![Example 1](images/spilhaus_coast_tissot.png)
+
+***Example 2: Plot gridded ocean data***
+
+
+Plotting gridded data can be complicated given the unusual boundaries of this projection.  This example walks through a few techniques for accomplishing this task.
+
+![Example 2](images/spilhaus_gridded_topo.png)
