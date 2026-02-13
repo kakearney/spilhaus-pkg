@@ -23,7 +23,7 @@ The code also relies on two external packages that must also be installed:
 - [adamssquare2.m](https://github.com/kakearney/adamssquare2-pkg)
 - [Rotated grid transform](https://www.mathworks.com/matlabcentral/fileexchange/43435)
 
-## Package contents and syntax
+## Package contents, syntax, and description
 
 The following functions are included in this package.  See function headers and examples for further details of use.
 
@@ -35,7 +35,6 @@ The following functions are included in this package.  See function headers and 
 
 `p = spilhausoceanpolygon(mode)` returns a polyshape object `p` holding the enclosed-ocean polygon plus a small buffer distance, or the inverse polygon where this region is a hole in a bounding box encompassing potential coordinates returned from `spilhaus`.
 
-##
 
 ## Examples
 
@@ -54,3 +53,18 @@ This example recreates the image used for this function's MatlabCentral File Exc
 Plotting gridded data can be complicated given the unusual boundaries of this projection.  This example walks through a few techniques for accomplishing this task.
 
 ![Example 2](images/spilhaus_gridded_topo.png)
+
+## Contributions
+
+
+Community contributions to this package are welcome!
+
+To report bugs, please submit [an issue](https://github.com/kakearney/spilhaus-pkg/issues) on GitHub and include:
+
+  - your operating system
+  - your version of Matlab and all relevant toolboxes (type `ver` at the Matlab command line to get this info)
+  - code/data to reproduce the error or buggy behavior, and the full text of any error messages received
+
+Please also feel free to submit enhancement requests, or to send pull requests (via GitHub) for bug fixes or new features.
+
+I do monitor the MatlabCentral FileExchange entry for any issues raised in the comments, but would prefer to track issues on GitHub.
