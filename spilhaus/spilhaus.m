@@ -84,8 +84,8 @@ switch Opt.addpoints
         lat = mat2cell(lat(:), nper, 1);
         lon = mat2cell(lon(:), nper, 1);
         
-        lat = catwithnan(lat, 1);
-        lon = catwithnan(lon, 1);
+        lat = catn(lat);
+        lon = catn(lon);
         
     case 'polygon'
         % TODO
@@ -124,30 +124,25 @@ if Opt.tesselate
                 x = cat(1, xdata{:});
                 y = cat(1, ydata{:});
             else
-                x = catwithnan(xdata,1);
-                y = catwithnan(ydata,1);
+                x = catn(xdata);
+                y = catn(ydata);
+                % sz = size(xdata{1});
+                % nanpad = nan([1 sz(2:end)]);
+                % xdata = [xdata; repmat({nanpad},1,size(xdata,2))];
+                % ydata = [ydata; repmat({nanpad},1,size(ydata,2))];
+                % x = cat(1, xdata{:});
+                % y = cat(1, ydata{:});
             end
-    end
-    
-%     h.ln(ii,1) = plot(h.ax(2,2), Tmp(ii).x, Tmp(ii).y, 'color', cmap(cidx,:)); 
-%     h.ln(ii,2) = plot(h.ax(2,3), -Tmp(ii).y, Tmp(ii).x, 'color', cmap(cidx,:));
-%     h.ln(ii,3) = plot(h.ax(2,1), -Tmp(ii).y, Tmp(ii).x, 'color', cmap(cidx,:));
-%     h.ln(ii,4) = plot(h.ax(1,2), Tmp(ii).y, -Tmp(ii).x, 'color', cmap(cidx,:));
-%     h.ln(ii,5) = plot(h.ax(3,2), Tmp(ii).y, -Tmp(ii).x, 'color', cmap(cidx,:));
-%         
-    
-    %     axes(h.ax(2,2));
-%     h.obj{2,2} = fun(h.ax(2,2),x,y);
-%     h.obj{2,3} = fun(h.ax(2,3), -y,  x);
-%     h.obj{2,1} = fun(h.ax(2,1), -y,  x);
-%     h.obj{1,2} = fun(h.ax(1,2),  y, -x);
-%     h.obj{3,2} = fun(h.ax(3,2),  y, -x);
-%     h.obj{1,1} = fun(h.ax(1,1), -x, -y);
-%     h.obj{3,3} = fun(h.ax(3,3), -x, -y);
-%     h.obj{1,3} = fun(h.ax(1,3), -x, -y);
-%     h.obj{3,1} = fun(h.ax(3,1), -x, -y);
-    
-    
+    end    
+end
+
+end
+
+function b = catn(a)
+    sz = size(a{1});
+    nanpad = nan([1 sz(2:end)]);
+    a = [a(:) repmat({nanpad},numel(a),1)]';
+    b = cat(1, a{:});
 end
     
            

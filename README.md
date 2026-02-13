@@ -6,6 +6,23 @@ This toolbox provides projection and plotting utilities to allow one to plot geo
 
 The inspiration for this function came from the ArcGIS implementation of this projection, as documented in the "The Spilhaus World Ocean Map in a Square" [storymap](https://storymaps.arcgis.com/stories/756bcae18d304a1eac140f19f4d5cb3d).  My implementation is not perfectly identical to that one, but it is pretty close.
 
+## Getting started
+
+### Prerequisites
+
+This function uses syntax introduced in Matlab R2019b.  
+
+Some features also require the Mapping Toolbox (for the polyxpoly function, called by spilhaus.m with addpoints=line option).  There are alternatives out there for this calculation and I may soon replace that dependency but for now it stands.  The examples also rely on some Mapping Toolbox functions.
+
+### Downloading and installation
+
+This code can be downloaded from [Github](https://github.com/kakearney/spilhaus-pkg/) or the [MatlabCentral File Exchange]().  The File Exchange entry is updated daily from the GitHub repository.
+
+The code also relies on two external packages that must also be installed:
+
+- [adamssquare2.m](https://github.com/kakearney/adamssquare2-pkg)
+- [Rotated grid transform](https://www.mathworks.com/matlabcentral/fileexchange/43435)
+
 ## Package contents and syntax
 
 The following functions are included in this package.  See function headers and examples for further details of use.
@@ -17,6 +34,8 @@ The following functions are included in this package.  See function headers and 
 `spilhauszoom` sets axis limits and data aspect ratio of an axis to show the primary enclosed-ocean polygon region of a Spilhaus map
 
 `p = spilhausoceanpolygon(mode)` returns a polyshape object `p` holding the enclosed-ocean polygon plus a small buffer distance, or the inverse polygon where this region is a hole in a bounding box encompassing potential coordinates returned from `spilhaus`.
+
+##
 
 ## Examples
 
